@@ -315,6 +315,14 @@ document.addEventListener('DOMContentLoaded', async function() {
       template = template.slice(0, i) + resourceScript + template.slice(i);
     }
 
+    // Inject favicon links so they survive document replacement
+    const faviconLinks = '<link rel="shortcut icon" type="image/x-icon" href="/images/logo.png"><link rel="icon" type="image/png" href="/images/logo.png">';
+    const faviconHead = template.match(/<head[^>]*>/i);
+    if (faviconHead) {
+      const j = faviconHead.index + faviconHead[0].length;
+      template = template.slice(0, j) + faviconLinks + template.slice(j);
+    }
+
 
 
 
